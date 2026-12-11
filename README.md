@@ -1,7 +1,9 @@
 # AWS End-to-End Data Pipeline & Sales Dashboard
 
-## 📌 Project Overview
-Built an end-to-end data pipeline using AWS services and developed a Power BI dashboard to analyze e-commerce sales data.
+## Project Description
+This project explores an end-to-end sales analytics workflow using AWS data services and provides both Power BI dashboard screenshots and a separate interactive browser dashboard. The repository includes the raw sales CSVs, a cleaned dataset, and screenshots of Athena queries and results. The browser dashboard reads the cleaned data and is published with GitHub Pages.
+
+The Power BI dashboard is represented by screenshots in this repository; a Power BI `.pbix` file is not included. The live interactive dashboard is the separately built browser-based site.
 
 ## ⚙️ Tech Stack
 - AWS S3
@@ -10,13 +12,15 @@ Built an end-to-end data pipeline using AWS services and developed a Power BI da
 - Python (Pandas)
 - SQL
 - Power BI
+- HTML, CSS, and JavaScript
+- GitHub Pages
 
 ## 🔄 Pipeline Flow
 1. Uploaded raw CSV data to S3
 2. Pulled data into EC2 and cleaned using Python (Pandas)
 3. Stored processed data back to S3
 4. Queried data using AWS Athena (SQL)
-5. Built interactive dashboard in Power BI
+5. Visualized the analysis in Power BI; this repository includes screenshots, not the `.pbix` file
 
 ## 📊 Dashboard Insights
 - Furniture category generates highest revenue
@@ -26,31 +30,35 @@ Built an end-to-end data pipeline using AWS services and developed a Power BI da
 - Monthly trends reveal fluctuations in demand
 
 ## 📷 Dashboard Preview
-![Dashboard](dashboard/dashboard.png)
+**Power BI dashboard screenshots**
+
+![Power BI dashboard screenshot](Dashboard/Screenshot%202026-04-03%20234408.png)
+
+![Power BI dashboard screenshot](Dashboard/Screenshot%202026-04-04%20000757.png)
 
 ## 📂 Project Structure
-- dashboard/ → Power BI dashboard screenshot
-- screenshots/ → Athena query results
-- data/ → cleaned dataset
-- queries.sql → SQL queries used
+- `.github/workflows/deploy-pages.yml` — deploys the browser dashboard to GitHub Pages
+- `athena-sql-results & queries/` — screenshots of Athena SQL queries and their results
+- `Dashboard/` — Power BI dashboard screenshots
+- `Data/cleaned.csv` — cleaned sales dataset used by the browser dashboard
+- `Raw_Data/` — source order, order-detail, and sales-target CSV files
+- `app.py` — local HTTP server for running the dashboard
+- `index.html` — browser dashboard interface and charts
 
 ## 🚀 Key Skills Demonstrated
 - Data Engineering (ETL pipeline)
 - Data Cleaning (Python Pandas)
 - SQL Analytics (Athena)
-- Data Visualization (Power BI)
+- Data Visualization (Power BI and browser-based dashboard)
 
 ## ▶️ Run Locally
-This repository did not include a Power BI `.pbix` file or executable Python script. A browser-based dashboard has been included for the cleaned local dataset.
+Run the browser-based dashboard locally from the repository root:
 
 ```powershell
-cd "C:\Users\user\OneDrive\Desktop\Aws-Data-Pipeline-Sales-Dashboard-main\Aws-Data-Pipeline-Sales-Dashboard-main"
 python app.py
 ```
 
-Open `http://127.0.0.1:8000/index.html`. The server opens this address automatically.
+The server opens `http://127.0.0.1:8000/index.html` automatically.
 
 ## 🌐 Publish on GitHub Pages
-The GitHub Actions workflow deploys the dashboard whenever changes are pushed to `main`. To enable it, open the repository's [Pages settings](https://github.com/Aasthiik/AWS-data-pipelins-sales-dashboard-ak/settings/pages), set **Source** to **GitHub Actions**, then rerun the deployment workflow from the **Actions** tab if its initial run happened before Pages was enabled.
-
-The published dashboard will be available at `https://aasthiik.github.io/AWS-data-pipelins-sales-dashboard-ak/`.
+The browser dashboard is published at [Live Sales Dashboard](https://aasthiik.github.io/AWS-data-pipelins-sales-dashboard-ak/). GitHub Actions deploys updates when changes are pushed to `main`.
