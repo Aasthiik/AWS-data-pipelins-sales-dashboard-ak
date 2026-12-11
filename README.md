@@ -49,3 +49,8 @@ python app.py
 ```
 
 Open `http://127.0.0.1:8000/index.html`. The server opens this address automatically.
+
+## 🌐 Publish on GitHub Pages
+The GitHub Actions workflow deploys the dashboard whenever changes are pushed to `main`. To enable it, open the repository's [Pages settings](https://github.com/Aasthiik/AWS-data-pipelins-sales-dashboard-ak/settings/pages), set **Source** to **GitHub Actions**, then rerun the deployment workflow from the **Actions** tab if its initial run happened before Pages was enabled.
+
+The published dashboard will be available at `https://aasthiik.github.io/AWS-data-pipelins-sales-dashboard-ak/`.
